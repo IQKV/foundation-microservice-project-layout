@@ -119,18 +119,6 @@
             "defaultValue": "MULTI_TENANT"
         },
         {
-            "name": "iqkv.tenancy.default-tenant-key",
-            "type": "java.lang.String",
-            "description": "Default tenant key for SINGLE_TENANT mode. Format: 8 characters using alphabet [a-z0-9], e.g. abc12345. Must match the IAM service.",
-            "defaultValue": "platform"
-        },
-        {
-            "name": "iqkv.tenancy.default-tenant-name",
-            "type": "java.lang.String",
-            "description": "Display name for the default tenant in SINGLE_TENANT mode (DEFAULT_TENANT_NAME env var).",
-            "defaultValue": "Acme Corp."
-        },
-        {
             "name": "iqkv.tenancy.schema-prefix",
             "type": "java.lang.String",
             "description": "PostgreSQL schema name prefix for tenant schemas.",
