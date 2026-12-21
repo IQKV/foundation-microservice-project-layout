@@ -1,4 +1,6 @@
-# Foundation Microservice Project Layout 🚀
+# Foundation Microservice Project Layout
+
+[![License](https://img.shields.io/github/license/IQKV/foundation-microservice-project-layout?style=flat-square)](LICENSE)
 
 GitHub template for bootstrapping Spring Boot microservices on the iQ Key Value platform. Provides a standardized single-module Maven layout with Docker Compose, multi-profile Spring configuration, and all quality tooling pre-wired.
 
@@ -24,13 +26,6 @@ This template gives you a production-ready starting point:
 5. Remove unused dependencies from `pom.xml` (e.g. `shedlock` if no scheduled jobs needed)
 6. Update this `README.md` — see `README.template.md` for the target structure
 
-## Quick Links
-
-- [API Documentation](./docs/api/README.md)
-- [Architecture Overview](./docs/architecture/README.md)
-- [Deployment Guide](./docs/deployment/README.md)
-- [Contributing Guidelines](.github/CONTRIBUTING.md)
-
 ## Tech Stack
 
 - Java 25 / Spring Boot (latest via parent POM)
@@ -46,8 +41,8 @@ This template gives you a production-ready starting point:
 
 - JDK 25 (Eclipse Temurin)
 - Maven 3.9+
-- Node.js >= 22.15.0 & pnpm >= 10.33.2 (git hooks)
 - Docker & Docker Compose
+- Node.js & pnpm (git hooks)
 
 ## Quick Start
 
@@ -146,9 +141,12 @@ docker compose -f compose.container.yaml up -d
 │   └── shared/         # Common exceptions, utilities, value objects
 ```
 
-## License
+## Documentation
 
-This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
+- [API Documentation](./docs/api/README.md)
+- [Architecture Overview](./docs/architecture/README.md)
+- [Deployment Guide](./docs/deployment/README.md)
+- [Contributing Guidelines](.github/CONTRIBUTING.md)
 
 ## Branch Strategy
 
@@ -173,17 +171,6 @@ dev  ← trunk
 
 Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
----
+## License
 
-## 🧩 Boilerplate Architecture
-
-- **Persistence**: MyBatis with XML mappers + PostgreSQL; Liquibase manages schema migrations; `demo` context for seed data in local/sit/uat
-- **Messaging**: RabbitMQ consumer/publisher; `iqkv.messaging.rabbitmq.enabled` toggle — disabled in base, enabled per profile
-- **Security**: Spring Security + OAuth2 Resource Server; RS256 JWT validated via public key; `@PreAuthorize` on every endpoint
-- **Multi-tenancy**: `ROLLOUT_MODE` (`MULTI_TENANT` | `SINGLE_TENANT`) — must be identical across all platform services
-- **Credential convention**: DB users follow `svc_{service}_dba`, RabbitMQ users follow `svc_{service}_rmq`
-- **Observability**: Micrometer + Prometheus; structured JSON logging with Logstash encoder; health probes for Kubernetes
-- **GitHub Integration**: Issue templates, labels, Dependabot, and CI workflows
-- **Quality Tools**: Checkstyle, JaCoCo (60% gate), ArchUnit, commit convention enforcement
-
-> See [AGENTS.md](AGENTS.md) for repository structure, DDD patterns, and agent guidelines.
+This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.

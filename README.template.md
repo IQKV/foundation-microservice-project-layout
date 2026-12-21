@@ -1,68 +1,131 @@
-# Project Name 🚀
+# Project Name
 
-<!-- TEMPLATE: This README.template.md is a starter template. Copy parts into your real README.md and replace placeholders. -->
+<!-- Replace the title above with your service name. Optionally add one quiet badge line:
+[![License](https://img.shields.io/github/license/ORG/REPO?style=flat-square)](LICENSE) -->
 
-<details>
-  <summary><strong>How to use this template (click to expand)</strong></summary>
+Short description of what this service does and who it is for.
 
-1. Rename the title above to your project name and optionally add a logo right below it.
-2. Add badges (build, tests, coverage, license) under the title.
-3. Fill each section below with your actual project content (keep the section order if you like it).
-4. Replace placeholder code blocks and bullet points with real commands and steps.
-5. Keep the "Template Usage" links if you want quick access to template docs, or remove them in your final README.md.
-6. Remove this guidance block after you finish customizing.
+## About
 
-</details>
+<!-- Describe the problem this service solves and the value it delivers. Up to one short line per bullet. -->
 
-- Add your project logo.
-- Write a short introduction to the project.
-- If you are using badges, add them here.
+- **Capability** — a short, concrete description.
+- **Capability** — a short, concrete description.
+- **Who it's for** — the user or system this service serves.
 
-<details>
-  <summary><strong>Badge examples (optional)</strong></summary>
+## Tech Stack
 
-- Build: <code>![CI](https://img.shields.io/github/actions/workflow/status/ORG/REPO/ci.yml?label=CI)</code>
-- Tests: <code>![Tests](https://img.shields.io/badge/tests-passing-brightgreen)</code>
-- Coverage: <code>![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)</code>
-- License: <code>![License](https://img.shields.io/github/license/ORG/REPO)</code>
+- Java 25 / Spring Boot
+- MyBatis 3.x (no JPA) + PostgreSQL 17
+- Liquibase for schema migrations
+- RabbitMQ for async messaging
+- Spring Security + OAuth2 Resource Server (RS256 JWT)
+- Micrometer + Prometheus
+- springdoc-openapi (Swagger UI)
 
-</details>
+## Prerequisites
 
-## :beginner: About
+- JDK 25 (Eclipse Temurin)
+- Maven 3.9+
+- Docker & Docker Compose
+- Node.js & pnpm (git hooks)
 
-Add a detailed introduction about the project here, everything you want the reader to know.
+## Quick Start
 
-## 📚 Documentation
+```bash
+# Start dependencies (PostgreSQL, RabbitMQ, etc.)
+docker compose up -d
 
-- [API Documentation](docs/api/README.md)
-- [Architecture Overview](docs/architecture/README.md)
-- [Deployment Guide](docs/deployment/README.md)
+# Copy environment variables
+cp .env.example .env.local
+# Edit .env.local — defaults work for the local Docker setup
+
+# Run the service
+./mvnw spring-boot:run -Pdev
+# → API:      http://localhost:8080
+# → Actuator: http://localhost:8081/actuator/health
+# → Swagger:  http://localhost:8080/swagger-ui.html
+```
+
+## Environment Variables
+
+| Variable        | Default               | Description           |
+| --------------- | --------------------- | --------------------- |
+| `DB_HOST`       | `localhost`           | PostgreSQL host       |
+| `DB_PORT`       | `5432`                | PostgreSQL port       |
+| `DB_NAME`       | `servicename`         | Database name         |
+| `DB_USERNAME`   | `svc_servicename_dba` | Database user         |
+| `DB_PASSWORD`   | `svc_servicename_dba` | Database password     |
+| `RABBITMQ_HOST` | `localhost`           | RabbitMQ host         |
+| `RABBITMQ_PORT` | `5672`                | RabbitMQ AMQP port    |
+| `ROLLOUT_MODE`  | `MULTI_TENANT`        | Platform rollout mode |
+
+> Copy `.env.example` to `.env.local` / `.env.uat` / `.env.prd` and fill in values per environment.
+
+## Maven Commands
+
+```bash
+# Build and test (skip Checkstyle during development)
+./mvnw clean verify -Dcheckstyle.skip=true
+
+# Run tests only
+./mvnw test -Dcheckstyle.skip=true
+
+# Coverage report → target/site/jacoco/index.html
+./mvnw jacoco:report
+
+# Production build
+./mvnw clean package -Pproduction
+```
+
+## Docker
+
+```bash
+# Build image
+docker build -t iqkv/servicename:latest .
+
+# Run full stack (service + dependencies)
+docker compose -f compose.container.yaml up -d
+```
+
+## Monitoring
+
+| Endpoint                   | Description                 |
+| -------------------------- | --------------------------- |
+| `GET /actuator/health`     | Liveness + readiness probes |
+| `GET /actuator/metrics`    | Application metrics         |
+| `GET /actuator/prometheus` | Prometheus scrape endpoint  |
+| `GET /swagger-ui.html`     | API documentation           |
+
+## Project Structure
+
+```
+.
+├── docker/
+│   ├── postgres/       # DB initialization scripts
+│   ├── prometheus/     # Prometheus configuration
+│   └── grafana/        # Grafana dashboards and datasources
+├── src/main/java/com/iqkv/foundation/servicename/
+│   ├── {domain}/       # Feature module (vertical slice)
+│   │   ├── {Entity}.java
+│   │   ├── {Entity}Service.java
+│   │   ├── {Entity}RestResource.java
+│   │   └── dto/
+│   ├── infrastructure/ # Spring config, security, MyBatis, RabbitMQ setup
+│   └── shared/         # Common exceptions, utilities, value objects
+```
+
+## Documentation
+
+- [API Documentation](./docs/api/README.md)
+- [Architecture Overview](./docs/architecture/README.md)
+- [Deployment Guide](./docs/deployment/README.md)
 - [Contributing Guidelines](.github/CONTRIBUTING.md)
 
----
+## Contributing
 
-<details>
-  <summary><strong>✅ Pre-publish checklist (remove in final README)</strong></summary>
+Please read our [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
-- [ ] Title updated and logo added
-- [ ] Badges added (CI, tests, coverage, license)
-- [ ] About/Usage/Installation/Commands completed
-- [ ] Development prerequisites and environment documented
-- [ ] Architecture notes reflect your stack and modules
-- [ ] Links verified (Getting Started, docs, external resources)
+## License
 
-</details>
-
----
-
-## 🧩 Boilerplate Architecture
-
-- **Project Structure**: Tactical DDD with bounded contexts, hexagonal architecture (domain/application/adapter layers)
-- **Persistence**: MyBatis 3.x + PostgreSQL 17 + Liquibase for schema migrations
-- **Messaging**: RabbitMQ consumer/publisher pattern
-- **Security**: Spring Security + OAuth2 Resource Server (RS256 JWT)
-- **Infrastructure**: Multi-stage Docker builds, tiered Docker Compose setup
-- **Observability**: Micrometer, Prometheus, Grafana, and structured JSON logging
-- **Quality Tools**: Checkstyle, JaCoCo, ArchUnit, and conventional commits
-
-> See [AGENTS.md](AGENTS.md) for detailed project structure and DDD patterns.
+This project is licensed under the Apache License. See the [LICENSE](LICENSE) file for details.
